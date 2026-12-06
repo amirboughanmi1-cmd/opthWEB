@@ -12,7 +12,7 @@ const STATIC_PAGES: { path: string; priority: number }[] = [
   { path: "", priority: 1 },
   { path: "/catalogue", priority: 0.9 },
   { path: "/optique", priority: 0.8 },
-  { path: "/occasion", priority: 0.8 },
+  { path: "/instruments", priority: 0.8 },
   { path: "/a-propos", priority: 0.6 },
   { path: "/support", priority: 0.6 },
   { path: "/sav", priority: 0.6 },

@@ -12,7 +12,7 @@ family  →  subcategory  →  type  →  product
 - **Ophtalmologie** is the only family with the full depth: it has **subcategories**
   (Consultation, Exploration, Santé Oculaire), and each subcategory has **types**
   (e.g. *Unité de consultation* → Consultation).
-- **Optique** and **Occasion** are families with **no** subcategories/types — products attach
+- **Optique** and **Instruments** are families with **no** subcategories/types — products attach
   straight to the family.
 
 > Table/column names are kept in English to match the frontend code. The French domain term is
@@ -25,7 +25,7 @@ family  →  subcategory  →  type  →  product
 | Decision | Why |
 |---|---|
 | **Auth via Supabase Auth**, not a custom `users`/`sessions` table | Password hashing, reset emails and JWT sessions are handled for you. We only keep a thin `profiles` table for role/phone. Storing plaintext passwords or a "recovery password" is a security risk and is dropped. |
-| **One depth, nullable FKs** (`subcategory_id`, `type_id` nullable) | Optique/Occasion products simply leave them `NULL` instead of forcing fake sub-levels. |
+| **One depth, nullable FKs** (`subcategory_id`, `type_id` nullable) | Optique/Instruments products simply leave them `NULL` instead of forcing fake sub-levels. |
 | **`brand_id` nullable** | Some products have no *marque*. `NULL` = no brand; the UI hides the brand line. No fake "Sans marque" row needed. |
 | **`specs` as `JSONB`** | Specs are a small, display-only ordered list `[{label,value}]`. A JSONB column avoids an extra join table and an N+1 query on every product page. |
 | **UUID PKs + unique `slug`** | UUIDs are safe to expose; `slug` drives clean URLs (`/produits/pro500`). |
@@ -94,7 +94,7 @@ create table profiles (
 -- ─────────────── FAMILIES (familles) ───────────────
 create table families (
   id          uuid primary key default gen_random_uuid(),
-  slug        text unique not null,                 -- ophtalmologie | optique | occasion
+  slug        text unique not null,                 -- ophtalmologie | optique | instruments
   name        text not null,
   description text,
   cover_url   text,
@@ -152,8 +152,8 @@ create table products (
   slug            text unique not null,
   name            text not null,
   family_id       uuid not null references families(id)       on delete restrict,
-  subcategory_id  uuid          references subcategories(id)   on delete set null,  -- null for optique/occasion
-  type_id         uuid          references types(id)           on delete set null,  -- null for optique/occasion
+  subcategory_id  uuid          references subcategories(id)   on delete set null,  -- null for optique/instruments
+  type_id         uuid          references types(id)           on delete set null,  -- null for optique/instruments
   brand_id        uuid          references brands(id)          on delete set null,  -- null = no marque
   image_url       text,
   brochure_url    text,                                        -- PDF in brochures bucket
@@ -204,7 +204,7 @@ create index on leads (created_at desc);
 
 ### Optional integrity guard (depth rule)
 
-A product in **Optique/Occasion** must have no subcategory/type; a product in **Ophtalmologie**
+A product in **Optique/Instruments** must have no subcategory/type; a product in **Ophtalmologie**
 should have both. CHECK can't read other tables, so enforce with a trigger if you want it strict:
 
 ```sql
@@ -303,7 +303,7 @@ create policy "admin product-images" on storage.objects
 insert into families (slug, name, sort_order) values
   ('ophtalmologie', 'Ophtalmologie', 1),
   ('optique',       'Optique',       2),
-  ('occasion',      'Occasion',      3);
+  ('instruments',   'Instruments',   3);
 
 -- Subcategories (only under Ophtalmologie)
 insert into subcategories (family_id, slug, name, sort_order)
@@ -343,7 +343,7 @@ insert into brands (slug, name, logo_url) values
 |---|---|
 | `Section` (consultation/exploration/santé) | `subcategories` (under family ophtalmologie) |
 | `SubCategory` ("Type" in admin UI) | `types` |
-| Optique / Occasion (faked as sections) | `families` rows |
+| Optique / Instruments (faked as sections) | `families` rows |
 | `Product.image/brochure/taglineFr/descriptionFr/specs/featured` | `products.image_url/brochure_url/tagline/description/specs/featured` |
 | `Product.brand` (required slug) | `products.brand_id` (**nullable**) |
 | `Brand.slug/name/logo` | `brands.slug/name/logo_url` |

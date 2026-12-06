@@ -28,14 +28,14 @@ export function CatalogueClient({ products, brands, sections }: Props) {
     setQuery(params.get("q") ?? "");
   }, [params]);
 
-  // The Ophtalmologie catalogue only — Optique/Occasion live on their own pages.
+  // The Ophtalmologie catalogue only — Optique/Instruments live on their own pages.
   const catalogueSections = sections.filter((s) => !STANDALONE_SECTIONS.includes(s.slug));
   const activeSection = section !== "all" ? sections.find((s) => s.slug === section) : undefined;
 
   const filtered = useMemo(() => {
     const q = query.trim();
     return products.filter((p) => {
-      // An active search covers the WHOLE catalog (Optique/Occasion included);
+      // An active search covers the WHOLE catalog (Optique/Instruments included);
       // otherwise the standalone families stay on their dedicated pages.
       if (q && !matchesProduct(p, q)) return false;
       if (!q && STANDALONE_SECTIONS.includes(p.section)) return false;

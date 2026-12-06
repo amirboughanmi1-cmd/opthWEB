@@ -13,9 +13,9 @@ interface Props {
   related: Product[];
   /** Display name of the section (breadcrumb + eyebrow). */
   sectionLabel: string;
-  /** Breadcrumb target: /catalogue?section=… or /optique | /occasion. */
+  /** Breadcrumb target: /catalogue?section=… or /optique | /instruments. */
   sectionHref: string;
-  /** Display name of the type; empty for Optique/Occasion products. */
+  /** Display name of the type; empty for Optique/Instruments products. */
   subcategoryName: string;
 }
 

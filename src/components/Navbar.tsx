@@ -27,7 +27,7 @@ const SearchResults = dynamic(
 
 const navLinks = [
   { href: "/optique", label: t("optique") },
-  { href: "/occasion", label: t("occasion") },
+  { href: "/instruments", label: t("instruments") },
   { href: "/sav", label: t("sav") },
   { href: "/a-propos", label: t("about") },
 ];

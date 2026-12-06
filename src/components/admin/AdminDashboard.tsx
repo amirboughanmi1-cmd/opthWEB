@@ -652,7 +652,7 @@ function CategoryForm({ section, onClose }: { section: Section | null; onClose: 
 
 function TypesPanel() {
   const data = useAdminData();
-  // Types only exist under the Ophtalmologie sections (Optique/Occasion are flat).
+  // Types only exist under the Ophtalmologie sections (Optique/Instruments are flat).
   const manageable = data.sections.filter((s) => !STANDALONE_SECTIONS.includes(s.slug));
   const [sectionSlug, setSectionSlug] = useState<string>("");
   const [name, setName] = useState("");

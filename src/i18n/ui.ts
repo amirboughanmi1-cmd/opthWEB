@@ -4,7 +4,7 @@ const fr = {
   home: "Accueil",
   categories: "Ophtalmologie",
   optique: "Optique",
-  occasion: "Occasion",
+  instruments: "Instruments",
   sav: "SAV",
   about: "À Propos",
   contact: "Contact",

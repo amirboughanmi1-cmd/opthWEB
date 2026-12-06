@@ -43,7 +43,7 @@ const PAGES: { title: string; href: string; text: string }[] = [
   { title: "FAQ", href: "/faq", text: "faq questions frequentes reponses aide garantie installation maintenance formation" },
   { title: "Catalogue", href: "/catalogue", text: "catalogue produits equipements ophtalmologie consultation exploration chirurgie" },
   { title: "Optique", href: "/optique", text: "optique montures verres meuleuse atelier monteur" },
-  { title: "Occasion", href: "/occasion", text: "occasion seconde main reconditionne materiel usage" },
+  { title: "Instruments", href: "/instruments", text: "instruments instrumentation materiel ophtalmique ophtalmologie" },
   { title: "SAV — Service Après-Vente", href: "/sav", text: "sav service apres vente reclamation reparation garantie panne probleme numero serie support technique" },
 ];
 

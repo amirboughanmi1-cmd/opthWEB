@@ -17,6 +17,10 @@ const nextConfig = {
     loader: "custom",
     loaderFile: "./src/lib/imagekitLoader.ts",
   },
+  async redirects() {
+    // "Occasion" was renamed "Instruments" — keep old links and search results working.
+    return [{ source: "/occasion", destination: "/instruments", permanent: true }];
+  },
   async headers() {
     // Content-Security-Policy — restricts where scripts/styles/images/connections
     // may come from, so an injected <script> or stray external resource can't load.

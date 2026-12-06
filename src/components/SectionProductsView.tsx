@@ -11,7 +11,7 @@ import { t } from "@/i18n/ui";
 const icons = { eye: EyeIcon, tag: TagIcon } as const;
 
 interface Props {
-  /** Section slug ("optique" | "occasion"). */
+  /** Section slug ("optique" | "instruments"). */
   section: string;
   title: string;
   /** Intro shown under the page title (always visible). */

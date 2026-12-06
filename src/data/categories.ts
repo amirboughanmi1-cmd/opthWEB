@@ -1,4 +1,4 @@
-export type SectionSlug = "consultation" | "exploration" | "sante-oculaire" | "accessoire" | "optique" | "occasion";
+export type SectionSlug = "consultation" | "exploration" | "sante-oculaire" | "accessoire" | "optique" | "instruments";
 
 export interface SubCategory {
   slug: string;
@@ -17,7 +17,7 @@ export interface Section {
 /**
  * Offline fallback taxonomy (the live site reads this from Supabase).
  * Ophtalmologie holds 4 sections (Consultation, Exploration, Chirurgie,
- * Accessoire); Optique and Occasion are standalone families.
+ * Accessoire); Optique and Instruments are standalone families.
  */
 export const sections: Section[] = [
   {
@@ -82,17 +82,16 @@ export const sections: Section[] = [
     subcategories: [],
   },
   {
-    slug: "occasion",
-    label: "Occasion",
-    name: "Occasion",
-    description:
-      "Équipements d'occasion reconditionnés et matériel de seconde main, contrôlés par nos soins.",
+    slug: "instruments",
+    label: "Instruments",
+    name: "Instruments",
+    description: "",
     subcategories: [],
   },
 ];
 
 /** Sections that live on their own dedicated nav pages, not in the main Ophtalmologie catalogue. */
-export const STANDALONE_SECTIONS: SectionSlug[] = ["optique", "occasion"];
+export const STANDALONE_SECTIONS: SectionSlug[] = ["optique", "instruments"];
 
 /** The ophthalmology sections shown in the /catalogue filters (Consultation, Exploration, Chirurgie, Accessoire). */
 export const catalogueSections = sections.filter((s) => !STANDALONE_SECTIONS.includes(s.slug));

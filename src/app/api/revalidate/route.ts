@@ -17,7 +17,7 @@ const DEFAULT_PATHS = [
   "/catalogue",
   "/a-propos",
   "/optique",
-  "/occasion",
+  "/instruments",
   "/sav", // product list feeds the SAV form's autocomplete
   "/produits/[slug]",
 ];

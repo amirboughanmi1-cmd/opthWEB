@@ -8,7 +8,7 @@
  * RLS (public read, admin write, anonymous lead insert).
  *
  * DB ↔ frontend mapping (3-level catalog):
- *  - frontend "section"     = DB subcategory (Ophtalmologie) OR family (Optique/Occasion)
+ *  - frontend "section"     = DB subcategory (Ophtalmologie) OR family (Optique/Instruments)
  *  - frontend "subcategory" = DB type
  *  - all FKs are resolved by slug, UUIDs never leave this module
  */
@@ -284,7 +284,7 @@ export async function saveCategory(section: Section, originalSlug?: string) {
   const target = (originalSlug ?? section.slug) as SectionSlug;
 
   if (STANDALONE_SECTIONS.includes(target)) {
-    // Optique / Occasion are families.
+    // Optique / Instruments are families.
     const { error } = await sb
       .from("families")
       .update({ name: section.name, description: section.description || null })
@@ -313,7 +313,7 @@ export async function saveCategory(section: Section, originalSlug?: string) {
 
 export async function deleteCategory(slug: string) {
   if (STANDALONE_SECTIONS.includes(slug as SectionSlug)) {
-    throw new Error("Les familles Optique et Occasion ne peuvent pas être supprimées.");
+    throw new Error("Les familles Optique et Instruments ne peuvent pas être supprimées.");
   }
   const { error } = await getSupabaseBrowser().from("subcategories").delete().eq("slug", slug);
   fail(error);
@@ -325,7 +325,7 @@ export async function deleteCategory(slug: string) {
 
 export async function addType(sectionSlug: string, sub: SubCategory) {
   if (STANDALONE_SECTIONS.includes(sectionSlug as SectionSlug)) {
-    throw new Error("Les familles Optique et Occasion n'ont pas de types.");
+    throw new Error("Les familles Optique et Instruments n'ont pas de types.");
   }
   const subcategory_id = await idBySlug("subcategories", sectionSlug);
   const { error } = await getSupabaseBrowser()

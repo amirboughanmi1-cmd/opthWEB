@@ -6,7 +6,7 @@
  * two sides always agree on select strings and shapes.
  *
  * DB ↔ frontend mapping (3-level catalog):
- *  - frontend "section"     = DB subcategory (Ophtalmologie) OR family (Optique/Occasion)
+ *  - frontend "section"     = DB subcategory (Ophtalmologie) OR family (Optique/Instruments)
  *  - frontend "subcategory" = DB type
  *  - all FKs are resolved by slug, UUIDs never leave the data layer
  */
@@ -41,7 +41,7 @@ export function mapBrands(rows: any[]): Brand[] {
   }));
 }
 
-/** Sections = Ophtalmologie subcategories + standalone families (Optique/Occasion). */
+/** Sections = Ophtalmologie subcategories + standalone families (Optique/Instruments). */
 export function mapSections(subs: any[], typs: any[], fams: any[]): Section[] {
   const sections: Section[] = subs.map((sc) => ({
     slug: sc.slug as SectionSlug,
