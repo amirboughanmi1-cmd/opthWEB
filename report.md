@@ -47,7 +47,7 @@ The site uses the App Router and is split into route-based pages under `src/app`
 - `/support`
 - `/faq`
 - `/confidentialite`
-- `/optique` and `/occasion` as placeholder / in-progress sections
+- `/optique` and `/instruments` as standalone product sections (`/occasion` redirects to `/instruments`)
 - `/admin` and `/admin/login`
 
 Each route is mostly rendered from a dedicated server component or a client component when the page needs interactivity.
@@ -229,7 +229,7 @@ The repeated structure keeps the site visually coherent even though many routes 
 
 The project is French-first. Shared UI strings live in `src/i18n/ui.ts`, but the app is not structured as a full multilingual system. It is more accurate to think of it as a French UI dictionary than an i18n platform.
 
-The `optique` and `occasion` pages are present as placeholders, which suggests the repository is already prepared for future product-line expansion beyond the current ophthalmology catalog.
+The `optique` and `instruments` pages are standalone product sections outside the main ophthalmology catalog.
 
 ## 9. Main Strengths
 
